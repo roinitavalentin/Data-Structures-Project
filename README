@@ -1,0 +1,71 @@
+Roinita Valentin-Stelian
+314CB
+
+Tema1 - SDA
+ /fisierul queue.c/
+create_qnode(char* data): Această funcție creează și returnează un nou nod pentru coadă, inițializându-l cu datele furnizate ca parametru.
+
+create_queue(): Funcția aceasta creează și returnează o coadă nouă, inițializată cu front și rear setate la NULL.
+
+enqueue(Queue* queue, char* data): Adaugă un element la sfârșitul cozii. Dacă coada este goală, noul nod devine atât front cât și rear. În caz contrar, noul nod este adăugat la rear-ul cozi și rear-ul este actualizat.
+
+dequeue(Queue* queue): Elimină și returnează elementul din începutul cozii. Verifică dacă coada este goală. Dacă nu este, elimină nodul din front și actualizează front-ul. Returnează datele din nodul eliminat.
+
+free_queue(Queue* queue): Eliberează memoria alocată pentru coadă și pentru toate nodurile sale. Parcurge lista de la front la rear și eliberează fiecare nod și datele acestuia.
+
+reverse_queue(Queue* queue): Inversează ordinea elementelor din coadă. Schimbă frontul cu rear-ul. Apoi, pentru fiecare nod din coadă, schimbă pointerii next și prev pentru a inversa ordinea.
+
+Aceste funcții oferă o implementare simplă și eficientă a operațiilor de bază pentru o coadă în limbajul C.
+
+/fisierul sentinel_list.c/
+Node* create_node(char data): Această funcție creează și returnează un nou nod pentru listă, inițializându-l cu datele furnizate ca parametru. Noul nod are pointeri către nodul următor și anterior inițializați cu NULL.
+
+SentinelList* create_list(FILE *fout): Funcția aceasta creează și returnează o nouă listă cu sentinelă. Inițializează un nod sentinel cu caracterul '#' și își stabilește pointerii next și prev către el însuși. Lista are un pointer către nodul sentinel și un pointer către nodul curent, ambele inițializate cu nodul sentinel.
+
+void add_node(SentinelList* list, char data): Adaugă un nod nou la sfârșitul listei. Creează un nod nou cu datele furnizate și îl adaugă între nodul sentinel și nodul anterior acestuia.
+
+void move_pointer_left(SentinelList* list): Mută pointerul curent la stânga, către nodul anterior din listă, dacă acesta nu este deja nodul sentinel.
+
+void move_pointer_right(SentinelList* list): Mută pointerul curent la dreapta, către nodul următor din listă, dacă acesta nu este nodul sentinel.
+
+void delete_node(SentinelList* list): Șterge nodul curent din listă și actualizează pointerul curent la următorul nod din listă, dacă acesta nu este nodul sentinel.
+
+void insert_node_left(SentinelList* list, char data): Inserează un nod nou la stânga nodului curent. Creează un nod nou cu datele furnizate și îl inserează între nodul anterior și nodul curent din listă. Actualizează pointerul curent la noul nod inserat.
+
+void insert_node_right(SentinelList* list, char data): Inserează un nod nou la dreapta nodului curent. Creează un nod nou cu datele furnizate și îl inserează între nodul curent și nodul următor din listă. Actualizează pointerul curent la noul nod inserat.
+
+void delete_all_nodes(SentinelList* list): Șterge toate nodurile din listă, exceptând nodul sentinel. Parcurge lista și elimină fiecare nod până când se ajunge la nodul sentinel.
+
+Node* get_current_node(SentinelList* list): Returnează nodul curent din listă.
+
+void free_list(SentinelList* list): Eliberează memoria alocată pentru întreaga listă. Șterge toate nodurile din listă și apoi eliberează memoria pentru nodul sentinel și pentru structura listei.
+
+Aceste funcții oferă operațiile de bază pentru manipularea unei liste dublu înlănțuite cu sentinelă în limbajul C.
+
+/fisierul train.c/
+
+void move_left(SentinelList* train): Mută pointerul curent la stânga, către nodul anterior din listă, sau la ultimul nod din stânga dacă pointerul curent este deja pe sentinel.
+
+void move_right(SentinelList* train): Mută pointerul curent la dreapta, către nodul următor din listă, sau adaugă un nod nou la dreapta și mută pointerul curent la noul nod, dacă pointerul curent este deja pe ultimul nod din dreapta.
+
+void write(SentinelList* train, char data): Scrie datele furnizate în nodul curent al listei.
+
+void clear_cell(SentinelList* train): Elimină datele din nodul curent al listei, fără să șteargă nodul în sine.
+
+void clear_all(SentinelList* train): Șterge toate nodurile din listă, inclusiv nodul sentinel.
+
+void insert_left(SentinelList* train, char data): Inserează un nod nou la stânga nodului curent al listei, cu datele furnizate.
+
+void insert_right(SentinelList* train, char data): Inserează un nod nou la dreapta nodului curent al listei, cu datele furnizate.
+
+Node* search_left(SentinelList* train, char* sequence): Caută o secvență de caractere în stânga nodului curent al listei și returnează primul nod care corespunde întregii secvențe.
+
+Node* search_right(SentinelList* train, char* sequence): Caută o secvență de caractere în dreapta nodului curent al listei și returnează primul nod care corespunde întregii secvențe.
+
+Node* search_circular(SentinelList* train, char* sequence): Caută o secvență de caractere în întreaga listă în mod circular și returnează primul nod care corespunde întregii secvențe.
+
+void show_current(SentinelList* train): Afișează caracterul din nodul curent al listei.
+
+void show(SentinelList* train): Afișează întreaga listă, inclusiv caracterul din nodul curent, cu separatori "|" în jurul nodului curent.
+
+Am obtinut 76 pct pe local, 14 pe valgrind.
